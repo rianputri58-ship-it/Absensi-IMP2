@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi IMP 2027</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-circle circle-one"></div>
+    <div class="background-circle circle-two"></div>
+
+    <main class="container">
+        <div class="logo-container">
+            <div class="logo-box">
+                <img src="assets/logo-imp.jpeg" alt="Logo IMP">
+            </div>
+            <div class="logo-divider"></div>
+            <div class="logo-box">
+                <img src="assets/logo-kabinet.jpeg" alt="Logo Kabinet">
+            </div>
+        </div>
+
+        <div class="identity">
+            <span class="badge">KEPENGURUSAN 2027</span>
+            <h1>ABSENSI <span>IMP</span></h1>
+            <h2>IKATAN MAHASISWA PAMEKASAN</h2>
+            <p>Sistem informasi kehadiran dan manajemen kepengurusan IMP 2027.</p>
+        </div>
+
+        <div class="main-card">
+            <div class="card-header">
+                <div class="status-dot"></div>
+                <span>IMP DIGITAL SYSTEM</span>
+            </div>
+
+            <h3>Selamat Datang!</h3>
+            <p class="card-description">Silakan pilih menu untuk melanjutkan.</p>
+
+            <!-- MENU UTAMA -->
+            <div id="menuUtama">
+                <button class="menu-button primary-button" id="scanBtn">
+                    <div class="button-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 9V6a2 2 0 0 1 2-2h3"/>
+                            <path d="M15 4h3a2 2 0 0 1 2 2v3"/>
+                            <path d="M20 15v3a2 2 0 0 1-2 2h-3"/>
+                            <path d="M9 20H6a2 2 0 0 1-2-2v-3"/>
+                            <path d="M8 12h8"/>
+                            <path d="M12 8v8"/>
+                        </svg>
+                    </div>
+                    <div class="button-text">
+                        <strong>Scan Absensi</strong>
+                        <small>Absen melalui QR Code</small>
+                    </div>
+                    <span class="arrow">›</span>
+                </button>
+
+                <button class="menu-button secondary-button" id="pengurusBtn">
+                    <div class="button-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="3.5"/>
+                            <path d="M5 20v-2a7 7 0 0 1 14 0v2"/>
+                        </svg>
+                    </div>
+                    <div class="button-text">
+                        <strong>Data Pengurus</strong>
+                        <small>Informasi seluruh divisi</small>
+                    </div>
+                    <span class="arrow">›</span>
+                </button>
+
+                <!-- TOMBOL BARU: AJUKAN IZIN -->
+                <button class="menu-button secondary-button" id="izinBtn">
+                    <div class="button-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <path d="M14 2v6h6"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                        </svg>
+                    </div>
+                    <div class="button-text">
+                        <strong>Ajukan Izin</strong>
+                        <small>Sakit / berhalangan hadir</small>
+                    </div>
+                    <span class="arrow">›</span>
+                </button>
+
+                <button class="menu-button secondary-button" id="adminBtn">
+                    <div class="button-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="10" width="16" height="11" rx="2"/>
+                            <path d="M8 10V7a4 4 0 1 1 8 0v3"/>
+                            <circle cx="12" cy="15" r="1"/>
+                        </svg>
+                    </div>
+                    <div class="button-text">
+                        <strong>Administrator</strong>
+                        <small>Kelola kegiatan dan kehadiran</small>
+                    </div>
+                    <span class="arrow">›</span>
+                </button>
+            </div>
+
+            <!-- TEMPAT DAFTAR PENGURUS -->
+            <div id="daftarPengurus" style="display: none;"></div>
+
+            <!-- TEMPAT SCAN QR ABSENSI -->
+            <div id="scanContainer" style="display: none;"></div>
+
+            <!-- TEMPAT FORM AJUKAN IZIN (BARU) -->
+            <div id="izinContainer" style="display: none;"></div>
+
+            <!-- TEMPAT MENU ADMINISTRATOR -->
+            <div id="adminContainer" style="display: none;"></div>
+        </div>
+
+        <footer>
+            <p>IKATAN MAHASISWA PAMEKASAN</p>
+            <span>© 2027 IMP • All Rights Reserved</span>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Cetak QR Code Pengurus IMP</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f8f5f6; }
+    .controls { text-align: center; margin-bottom: 20px; }
+    button { padding: 10px 20px; background: #800020; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; }
+    .card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 12px; text-align: center; page-break-inside: avoid; }
+    .card img { width: 120px; height: 120px; margin-bottom: 8px; }
+    .card strong { display: block; font-size: 13px; color: #242124; }
+    .card small { display: block; font-size: 11px; color: #666; }
+    @media print { .controls { display: none; } body { background: #fff; padding: 0; } }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <h2>QR Code Lanyard Pengurus IMP 2027</h2>
+    <button onclick="window.print()">Cetak / Simpan PDF</button>
+  </div>
+  <div class="grid" id="qrGrid">Memuat data pengurus...</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const supabaseClient = supabase.createClient(
+      "https://jobkxneryyitoilvkuud.supabase.co",
+      "sb_publishable_vIvc9ZbqgeaSnHYBVkBVpA_qAmcCK3R"
+    );
+
+    async function muatQR() {
+      const { data, error } = await supabaseClient
+        .from("pengurus")
+        .select("*")
+        .order("id", { ascending: true });
+
+      const grid = document.getElementById("qrGrid");
+      if (error) {
+        grid.innerHTML = "Gagal memuat data: " + error.message;
+        return;
+      }
+
+      grid.innerHTML = data.map(p => `
+        <div class="card">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(p.id)}" alt="QR ${p.nama}">
+          <strong>${p.nama || "-"}</strong>
+          <small>${p.jabatan || "Anggota"}</small>
+          <small>ID: ${p.id}</small>
+        </div>
+      `).join("");
+    }
+
+    muatQR();
+  </script>
+</body>
+</html>
